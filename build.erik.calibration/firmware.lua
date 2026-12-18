@@ -22,16 +22,22 @@ M.FLAVORS = {
     mach3 = true, machinekit = true,
 }
 
+--- Model-name prefixes of the printer families whose Prusa profiles declare the
+--- prusabuddy dialect: CORE One (L, Oak and INDX variants included), MK4 and MK3.9,
+--- and XL.
+local PRUSABUDDY_FAMILIES = {"COREONE", "MK4", "MK3.9", "XL"}
+
 --- Infer the dialect from what the plugin API lets us observe about the printer.
 -- gcode_flavor is unreadable from Lua and printer_vendor/printer_variant come back empty,
--- so printer_model is the only identifier available. Every Prusa printer in the shipped
--- bundle runs marlin2 except the CORE One INDX family, which runs prusabuddy and reports
--- models like "COREONE_INDX8T" -- the suffix is a tool-count variant marker, so match the
--- family rather than one exact string.
+-- so printer_model is the only identifier available. Models carry variant suffixes
+-- ("COREONE_INDX8T" ends in a tool-count marker, "MK4S" in a revision), so match the
+-- family rather than one exact string. Every other model is taken as marlin2.
 -- @param model string|nil printer_model, may be empty
 function M.detect(model)
-    if model and model:find("INDX", 1, true) then
-        return "prusabuddy"
+    for _, family in ipairs(PRUSABUDDY_FAMILIES) do
+        if model and model:sub(1, #family) == family then
+            return "prusabuddy"
+        end
     end
     return "marlin2"
 end
