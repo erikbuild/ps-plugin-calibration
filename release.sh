@@ -21,6 +21,6 @@ zip -qr "$ZIP" "$BUNDLE" -x '*.DS_Store'
 git tag "$TAG"
 git push --quiet origin main "$TAG"
 gh release create "$TAG" "$ZIP" --title "$TAG" \
-    --notes "Install: unzip and copy \`$BUNDLE\` into PrusaSlicer's user plugin folder (see the README for per-OS paths), then **Menu > Plugins > Rescan Plugins**. Requires PrusaSlicer 3.0.0-alpha11 or newer."
+    --notes "Install: unzip and copy \`$BUNDLE\` into PrusaSlicer's user plugin folder (see the README for per-OS paths), then **Menu > Plugins > Rescan plugins**. Requires PrusaSlicer 3.0.0-beta1 or newer."
 rm -f "$ZIP"
 echo "released $TAG"

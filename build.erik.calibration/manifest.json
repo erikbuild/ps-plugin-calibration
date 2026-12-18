@@ -2,7 +2,7 @@
 	"id": "build.erik.calibration",
 	"name": "Erik's Calibration Tools",
 	"license": "OCL v1.1 + SWAtt v1",
-	"min_slicer_version": "3.0.0",
+	"min_slicer_version": "3.0.0-beta1",
 	"version": "0.10.0",
 	"author": "erik",
 	"description": "Calibration plugins ported from OrcaSlicer",

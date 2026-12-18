@@ -43,7 +43,7 @@ The `build.erik.calibration` bundle contains:
 ## Install
 
 Copy (or symlink) the `build.erik.calibration` directory into PrusaSlicer's
-user plugin folder, then **Menu ▸ Plugins ▸ Rescan Plugins**. The tools
+user plugin folder, then **Menu ▸ Plugins ▸ Rescan plugins**. The tools
 appear under **Plugins ▸ Ultimate Calibration**:
 
 | OS | Plugin folder |
@@ -56,10 +56,9 @@ appear under **Plugins ▸ Ultimate Calibration**:
 
 A plugin's dialog remembers the values you last ran it with until you run
 another plugin or restart PrusaSlicer. To get the defaults back, use
-**Menu ▸ Plugins ▸ Rescan Plugins**.
+**Menu ▸ Plugins ▸ Rescan plugins**.
 
-**Requires PrusaSlicer 3.0.0-alpha11 or newer; Max Volumetric Speed needs
-alpha12** (alpha11 ignores the badge text's depth).
+**Requires PrusaSlicer 3.0.0-beta1 or newer.**
 
 ## PA Pattern notes
 
@@ -70,8 +69,8 @@ OrcaSlicer's guide: [Pressure Advance calibration](https://github.com/OrcaSlicer
   OrcaSlicer's PA calibration dialog defaults; the Bowden range matches
   Klipper's pressure-advance tuning guidance but hasn't been tested with
   this plugin (developed on direct-drive printers).
-- PA Start/End/Step are text fields on purpose — the dialog's numeric
-  float fields round to whole numbers in current alphas.
+- PA Start/End/Step are text fields on purpose — the dialog rounds a numeric
+  float field's fractional default to a whole number (as of 3.0.0-beta1).
 - Bed Width/Depth default to the CORE One (250×220); set them for your
   printer, they anchor the pattern's placement.
 - The printer profile must use relative extruder distances (Prusa profiles
