@@ -22,8 +22,11 @@ M.TOP_SPEED_FRACTION = 0.5
 M.SPARSE_DENSITY = 0.35    -- Orca's sparse_infill_density for this test
 M.INSERT_Z_FRACTION = 0.5  -- blobs inserted at (i - this) * layer_height
 
--- Orca's YOLO flow deltas: absolute offsets from the current multiplier
+-- Absolute offsets from the current multiplier. coarse is Orca's YOLO set and
+-- fine its perfectionist set less the -0.04 coupon; wide spans the range of
+-- Orca's first-pass test (-20 % to +20 %) as offsets.
 M.DELTAS = {
+    wide = {-0.20, -0.15, -0.10, -0.05, 0.0, 0.05, 0.10, 0.15, 0.20},
     coarse = {-0.05, -0.04, -0.03, -0.02, -0.01, 0.0,
               0.01, 0.02, 0.03, 0.04, 0.05},
     fine = {-0.035, -0.03, -0.025, -0.02, -0.015, -0.01, -0.005, 0.0,

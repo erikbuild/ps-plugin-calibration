@@ -19,8 +19,8 @@ The `build.erik.calibration` bundle contains:
   Orca-standard coupons, each printed at a stepped flow multiplier and
   labeled with the resulting absolute value. Pick the coupon with the
   smoothest top surface; its label is your new extrusion multiplier —
-  enter it under *Filament → Filament → Extrusion multiplier*. Pure
-  `G1` output, so it works on every firmware.
+  enter it under *Filament → Extrusion & Calibration → Extrusion
+  multiplier*. Pure `G1` output, so it works on every firmware.
 - **Retraction** — OrcaSlicer's retraction tower: two slender posts whose
   connecting travel retracts 0.1 mm more per 1 mm of height (0 to 2 mm by
   default). Find the height where strings between the posts stop, measure
@@ -88,8 +88,15 @@ OrcaSlicer's guide: [Flow Ratio calibration](https://github.com/OrcaSlicer/OrcaS
 
 - **Coarse** prints 11 coupons at 0, ±0.01 … ±0.05 around your current
   extrusion multiplier; **fine** prints 15 at ±0.005 … ±0.035 — OrcaSlicer's
-  YOLO delta sets. Labels are absolute values, so the winning coupon reads
-  as the exact number to type into the filament profile.
+  YOLO delta sets. **Wide** prints 9 at 0, ±0.05 … ±0.20, the span of
+  OrcaSlicer's first-pass test, for a filament whose multiplier is far off:
+  run wide first, enter the winner, then run coarse or fine. Labels are
+  absolute values, so the winning coupon reads as the exact number to type
+  into the filament profile.
+- The plate is built around the multiplier the first filament slot has
+  **when the plugin runs**, and the coupons do not change if you edit the
+  multiplier afterwards. To move the range, set the multiplier first, then
+  run the plugin again.
 - Judge the top surface: pinholes and gaps mean under-extrusion, ridges
   and a rough nap mean over. With the default **archimedean** top pattern
   the corner chords collide with the center spiral and raise a tactile lip

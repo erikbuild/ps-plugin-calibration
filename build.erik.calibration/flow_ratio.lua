@@ -7,7 +7,7 @@ info = {
     title = "Flow Ratio",
     menu = "Ultimate Calibration/Flow Ratio",
     params = {
-        {name = "mode", label = "Mode (coarse|fine)", type = "string",
+        {name = "mode", label = "Mode (wide|coarse|fine)", type = "string",
          default = "coarse"},
         {name = "pattern", label = "Top Pattern (archimedean|monotonic)",
          type = "string", default = "archimedean"},
