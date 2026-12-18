@@ -7,8 +7,9 @@ info = {
     title = "Max Volumetric Speed",
     menu = "Ultimate Calibration/Max Volumetric Speed",
     params = {
-        -- Flow values are text fields so fractional values also work on alpha11,
-        -- whose float control rounds to whole numbers.
+        -- Flow values are text fields: the dialog rounds a float param's
+        -- fractional default to a whole number (upstream bug), so the 0.5 step
+        -- cannot use type "float".
         {name = "flow_start", label = "Start Flow [mm^3/s]", type = "string", default = "5"},
         {name = "flow_end", label = "End Flow [mm^3/s]", type = "string", default = "20"},
         {name = "flow_step", label = "Step [mm^3/s per mm]", type = "string", default = "0.5"},
@@ -98,7 +99,6 @@ function execute(opts)
     if tool_count > 1 then table.insert(boxes, bed:tool_print_presets(tool - 1)) end
     for _, box in ipairs(boxes) do
         box:set("first_layer_height", h)
-        box:set("max_volumetric_speed", 0)
         box:set("max_volumetric_extrusion_rate_slope_positive", 0)
         box:set("max_volumetric_extrusion_rate_slope_negative", 0)
     end

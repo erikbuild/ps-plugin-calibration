@@ -140,7 +140,7 @@ OrcaSlicer's guide: [Max Volumetric Speed calibration](https://github.com/OrcaSl
   chosen extruder's filament it sets *Max volumetric speed*, the cooling
   slowdown (*Slow down if layer print time is below*) and Z shrinkage
   compensation to 0; on the print it sets the layer and first-layer height
-  and turns off the volumetric limits and slopes. Discard these changes
+  and turns off the max volumetric slopes. Discard these changes
   after printing — don't save them into your filament preset.
 - **It clears the bed's custom G-code** — pauses and color changes as well as
   the leftover blobs other calibrations leave behind.
