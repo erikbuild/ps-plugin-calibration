@@ -9,8 +9,9 @@ info = {
     title = "PA Pattern",
     menu = "Calibration/PA Pattern",
     params = {
-        -- PA values are strings: the dialog's float control rounds to whole
-        -- numbers (upstream bug), so fractional values cannot use type "float".
+        -- PA values are strings: the dialog rounds a float param's fractional
+        -- default to a whole number (upstream bug), so a fractional default
+        -- cannot use type "float".
         {name = "pa_start", label = "PA Start", type = "string", default = "0"},
         {name = "pa_end", label = "PA End", type = "string", default = "0.08"},
         {name = "pa_step", label = "PA Step", type = "string", default = "0.005"},
@@ -104,7 +105,7 @@ function execute(opts)
     -- Known layer grid (first_layer_height is unreadable but settable), and keep
     -- slicer-drawn loops out of the pattern area.
     bed:print_presets():set("first_layer_height", S.layer_height)
-    bed:print_presets():set("brim_type", "none")
+    bed:print_presets():set("brim_type", "no_brim")
     bed:print_presets():set("skirts", 0)
 
     -- Custom-gcode inserts poke the bed instance directly and fire no
