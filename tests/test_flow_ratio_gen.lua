@@ -41,7 +41,7 @@ expect_list_near("coarse offsets", gen.deltas("coarse"),
                  {-0.05, -0.04, -0.03, -0.02, -0.01, 0.0,
                   0.01, 0.02, 0.03, 0.04, 0.05}, 1e-12)
 expect_list_near("fine offsets", gen.deltas("fine"),
-                 {-0.035, -0.03, -0.025, -0.02, -0.015, -0.01, -0.005, 0.0,
+                 {-0.04, -0.035, -0.03, -0.025, -0.02, -0.015, -0.01, -0.005, 0.0,
                   0.005, 0.01, 0.015, 0.02, 0.025, 0.03, 0.035}, 1e-12)
 
 -- a mode the dialog does not offer prints the coarse plate
@@ -55,11 +55,17 @@ expect.equal("wide labels at 0.9", labels(settings{mode = "wide", flow_mult = 0.
              "0.7 0.75 0.8 0.85 0.9 0.95 1 1.05 1.1")
 expect.equal("coarse labels at 0.9", labels(settings{flow_mult = 0.9}),
              "0.85 0.86 0.87 0.88 0.89 0.9 0.91 0.92 0.93 0.94 0.95")
+expect.equal("fine labels at 1.0", labels(settings{mode = "fine"}),
+             "0.96 0.965 0.97 0.975 0.98 0.985 0.99 0.995 1 "
+             .. "1.005 1.01 1.015 1.02 1.025 1.03 1.035")
 
 -- the reported range is the first and last coupon
 local wide = gen.build(settings{mode = "wide"})
 expect.near("wide lowest multiplier", wide.v_min, 0.8, 1e-9)
 expect.near("wide highest multiplier", wide.v_max, 1.2, 1e-9)
+local fine = gen.build(settings{mode = "fine"})
+expect.near("fine lowest multiplier", fine.v_min, 0.96, 1e-9)
+expect.near("fine highest multiplier", fine.v_max, 1.035, 1e-9)
 
 -- every mode fits a 250 x 220 bed; none fits a 150 x 150 one
 for _, mode in ipairs{"wide", "coarse", "fine"} do
@@ -117,11 +123,18 @@ end
 -- per mm for the 0.48 x 0.2 bead on 1.75 mm filament: 0.0874159 mm2 /
 -- (pi * 0.875^2 = 2.4052819 mm2) = 0.0363433.
 local NOMINAL_E_PER_MM = 0.0363433
-local S_wide = settings{mode = "wide"}
-local measured = fill_e_per_mm(wide.layers[7].gcode, gen.layout(S_wide).pads)
-for i, want in ipairs{0.8, 0.85, 0.9, 0.95, 1.0, 1.05, 1.1, 1.15, 1.2} do
-    expect.near("wide coupon " .. i .. " extrusion multiple",
-                measured[i] / NOMINAL_E_PER_MM, want, 0.001)
+for _, case in ipairs{
+    {mode = "wide", want = {0.8, 0.85, 0.9, 0.95, 1.0, 1.05, 1.1, 1.15, 1.2}},
+    {mode = "fine", want = {0.96, 0.965, 0.97, 0.975, 0.98, 0.985, 0.99, 0.995, 1.0,
+                            1.005, 1.01, 1.015, 1.02, 1.025, 1.03, 1.035}},
+} do
+    local S = settings{mode = case.mode}
+    local measured = fill_e_per_mm(gen.build(S).layers[7].gcode, gen.layout(S).pads)
+    expect.equal(case.mode .. " coupon count", #measured, #case.want)
+    for i, want in ipairs(case.want) do
+        expect.near(case.mode .. " coupon " .. i .. " extrusion multiple",
+                    (measured[i] or 0) / NOMINAL_E_PER_MM, want, 0.001)
+    end
 end
 
 expect.finish()

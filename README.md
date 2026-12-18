@@ -87,12 +87,12 @@ OrcaSlicer's guide: [Pressure Advance calibration](https://github.com/OrcaSlicer
 OrcaSlicer's guide: [Flow Ratio calibration](https://github.com/OrcaSlicer/OrcaSlicer/wiki/flow_ratio_calib).
 
 - **Coarse** prints 11 coupons at 0, ±0.01 … ±0.05 around your current
-  extrusion multiplier; **fine** prints 15 at ±0.005 … ±0.035 — OrcaSlicer's
-  YOLO delta sets. **Wide** prints 9 at 0, ±0.05 … ±0.20, the span of
-  OrcaSlicer's first-pass test, for a filament whose multiplier is far off:
-  run wide first, enter the winner, then run coarse or fine. Labels are
-  absolute values, so the winning coupon reads as the exact number to type
-  into the filament profile.
+  extrusion multiplier; **fine** prints 16 from −0.04 to +0.035 in 0.005
+  steps — OrcaSlicer's YOLO delta sets. **Wide** prints 9 at 0, ±0.05 …
+  ±0.20, the span of OrcaSlicer's first-pass test, for a filament whose
+  multiplier is far off: run wide first, enter the winner, then run coarse
+  or fine. Labels are absolute values, so the winning coupon reads as the
+  exact number to type into the filament profile.
 - The plate is built around the multiplier the first filament slot has
   **when the plugin runs**, and the coupons do not change if you edit the
   multiplier afterwards. To move the range, set the multiplier first, then
